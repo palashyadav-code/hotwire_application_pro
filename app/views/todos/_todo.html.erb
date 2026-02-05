@@ -1,0 +1,7 @@
+<div id="<%= dom_id(todo) %>">
+  <%= todo.title %>
+
+  <%= button_to "❌", todo_path(todo),
+        method: :delete,
+        data: { turbo_confirm: "Are you sure?" } %>
+</div>
