@@ -12,6 +12,17 @@ class TodosController < ApplicationController
     end
   end
 
+  def update
+    @todo = Todo.find(params[:id])
+    @todo.update(todo_params)
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to todos_path }
+    end
+  end
+
+
   def destroy
     @todo = Todo.find(params[:id])
     @todo.destroy
@@ -24,6 +35,6 @@ class TodosController < ApplicationController
   private
 
   def todo_params
-    params.require(:todo).permit(:title)
+    params.require(:todo).permit(:title, :completed)
   end
 end

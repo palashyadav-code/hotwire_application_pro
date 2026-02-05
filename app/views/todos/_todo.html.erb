@@ -1,5 +1,16 @@
-<div id="<%= dom_id(todo) %>">
-  <%= todo.title %>
+<div id="<%= dom_id(todo) %>"
+     data-controller="todo"
+     data-todo-completed-value="<%= todo.completed %>">
+
+  <input type="checkbox"
+         <%= "checked" if todo.completed %>
+         data-action="todo#toggle"
+         data-todo-target="checkbox">
+
+  <span data-todo-target="title"
+        class="<%= 'completed' if todo.completed %>">
+    <%= todo.title %>
+  </span>
 
   <%= button_to "❌", todo_path(todo),
         method: :delete,
